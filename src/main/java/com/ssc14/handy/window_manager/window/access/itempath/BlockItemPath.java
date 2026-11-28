@@ -6,11 +6,14 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 import java.util.Objects;
 
@@ -67,11 +70,18 @@ public class BlockItemPath implements ItemPath {
         if (server == null) {
             return null;
         }
+        Level level = Objects.requireNonNull(server.getLevel(globalPos.dimension()));
+        if(identifier == CapabilityIndex.VANILLA_CONTAINER){
+            if(level.getBlockEntity(globalPos.pos()) instanceof Container container){
+                return VanillaContainerWrapper.of(container);
+            }
+            return null;
+        }
         BlockCapability<ResourceHandler<ItemResource>,Void> capability = (BlockCapability<ResourceHandler<ItemResource>,Void>)capabilityIndex.get(identifier);
         if (capability == null) {
             throw new RuntimeException("Capability not found");
         }
-        return Objects.requireNonNull(server.getLevel(globalPos.dimension())).getCapability(capability, globalPos.pos());
+        return level.getCapability(capability, globalPos.pos());
     }
 
     public static void initIndex(){
