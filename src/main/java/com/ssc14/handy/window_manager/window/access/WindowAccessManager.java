@@ -6,6 +6,7 @@ import com.ssc14.handy.window_manager.api.EntityUIProvider;
 import com.ssc14.handy.window_manager.api.ItemUIProvider;
 import com.ssc14.handy.window_manager.item.ServerItemRegistry;
 import com.ssc14.handy.window_manager.server.ui.ServerUIManager;
+import com.ssc14.handy.window_manager.window.access.itempath.EntityIndex;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -78,7 +79,7 @@ public final class WindowAccessManager {
     private static boolean hasEntityAccess(ServerPlayer player, UUID id){
         if (id == null) return false;
 
-        Entity entity = ServerUIManager.findEntityByUuidEverywhere(id);
+        Entity entity = EntityIndex.findServerEntityByUuid(id);
         if (!(entity instanceof EntityUIProvider provider)) return false;
         return provider.hasAccess(player, entity);
     }

@@ -14,6 +14,7 @@ import com.ssc14.handy.window_manager.item.ServerItemRegistry;
 import com.ssc14.handy.window_manager.network.CloseWindowPayload;
 import com.ssc14.handy.window_manager.window.Window;
 import com.ssc14.handy.window_manager.window.access.Source;
+import com.ssc14.handy.window_manager.window.access.itempath.EntityIndex;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -172,7 +173,7 @@ public final class ServerUIManager implements IWindowHandler {
             case ENTITY -> {
                 UUID id = source.getUuid();
 
-                Entity entity = findEntityByUuidEverywhere(id);
+                Entity entity = EntityIndex.findServerEntityByUuid(id);
                 if (!(entity instanceof EntityUIProvider provider)) yield null;
 
                 yield provider.getUI(id, player);
@@ -215,26 +216,6 @@ public final class ServerUIManager implements IWindowHandler {
                 mui.syncManager::handleSyncPacket,
                 player.registryAccess()
         );
-    }
-
-    /**
-     * Ищет сущность во всех измерениях по её {@link UUID}
-     * @param uuid {@link UUID} сущности
-     * @return найденная сущность или {@code null} если ничего не найдено
-     */
-    public static Entity findEntityByUuidEverywhere(UUID uuid) {
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null) {
-            return null;
-        }
-        for (ServerLevel level : server.getAllLevels()) {
-            Entity entity = level.getEntity(uuid);
-            if (entity != null){
-                if (entity.getUUID() == uuid)
-                    return entity;
-            }
-        }
-        return null;
     }
 
     @Override
