@@ -1,5 +1,9 @@
 package com.ssc14.handy.window_manager.window.access.itempath;
 
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.Entity;
@@ -17,10 +21,29 @@ public class ItemEntityItemPath implements ItemPath {
     private ResourceKey<Level> level;
     private UUID uuid;
 
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemEntityItemPath> STREAM_CODEC =
+            StreamCodec.composite(
+                    ResourceKey.streamCodec(Registries.DIMENSION), ItemEntityItemPath::level,
+                    UUIDUtil.STREAM_CODEC, ItemEntityItemPath::uuid,
+                    ItemEntityItemPath::new
+            );
+
+    @Override public StreamCodec<RegistryFriendlyByteBuf, ItemEntityItemPath> codec() { return STREAM_CODEC; }
+
+    private UUID uuid() {
+        return uuid;
+    }
+
+    private ResourceKey<Level> level() {
+        return level;
+    }
+
     public ItemEntityItemPath(ResourceKey<Level> level, UUID uuid) {
         this.level = level;
         this.uuid = uuid;
     }
+
+    @Override public byte type() { return 2; }
 
     @Override
     public ItemStack getItemStack() {
