@@ -7,9 +7,14 @@ import com.ssc14.handy.window_manager.registry.HandyCreativeTabs;
 import com.ssc14.handy.window_manager.registry.HandyItems;
 import com.ssc14.handy.window_manager.registry.HandyNetwork;
 import com.ssc14.handy.window_manager.window.RootMUI;
+import com.ssc14.handy.window_manager.window.access.itempath.CapabilityIndex;
+import com.ssc14.handy.window_manager.window.access.itempath.EntityItemPath;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.CapabilityRegistry;
 import org.slf4j.Logger;
 
 @Mod(Handy.MOD_ID)
@@ -24,5 +29,10 @@ public final class Handy {
 
         modEventBus.addListener(HandyNetwork::registerPayloads);
         RootMUI.registerUI();
+        modEventBus.addListener(this::onLoadComplete);
+    }
+
+    private void onLoadComplete(FMLLoadCompleteEvent event) {
+        //place CapabilityIndex.build here
     }
 }
