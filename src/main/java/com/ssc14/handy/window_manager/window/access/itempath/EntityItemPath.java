@@ -10,12 +10,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 import java.util.Objects;
@@ -85,7 +87,10 @@ public final class EntityItemPath implements ItemPath {
         if (entity == null) {
             throw new RuntimeException("Entity not found");
         }
-        if(identifier == CapabilityIndex.VANILLA_CONTAINER){
+        if(identifier.equals(CapabilityIndex.VANILLA_CONTAINER)){
+            if(entity instanceof Player player){
+                return PlayerInventoryWrapper.of(player);
+            }
             if(entity instanceof Container container){
                 return VanillaContainerWrapper.of(container);
             }
