@@ -52,7 +52,7 @@ public class BlockItemPath implements ItemPath {
         this.slot = slot;
     }
 
-    @Override public byte type() { return 1; }
+    @Override public PathType type() { return PathType.BLOCK; }
 
     @Override
     public ItemStack getItemStack() {
