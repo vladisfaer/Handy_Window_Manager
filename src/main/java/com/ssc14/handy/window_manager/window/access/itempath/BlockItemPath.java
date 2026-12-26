@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
@@ -55,13 +56,13 @@ public class BlockItemPath implements ItemPath {
     @Override public PathType type() { return PathType.BLOCK; }
 
     @Override
-    public ItemStack getItemStack() {
+    public ItemAccess getItemAccess() {
         ResourceHandler<ItemResource> inventory = getInventory();
         if (inventory == null) {
             throw new RuntimeException("Inventory is null");
         }
-        ItemResource resource = inventory.getResource(slot);
-        return resource.toStack();
+        ItemAccess itemAccess = ItemAccess.forHandlerIndexStrict(inventory, slot);
+        return itemAccess;
     }
 
     @Override
