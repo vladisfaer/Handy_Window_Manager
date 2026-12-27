@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = Handy.MOD_ID)
 public class ServerEvents {
     @SubscribeEvent
-    public void onServerTick(ServerTickEvent.Post event){
+    public static void onServerTick(ServerTickEvent.Post event){
         ServerItemRegistry.INSTANCE.randomcleanup();
     }
 }
