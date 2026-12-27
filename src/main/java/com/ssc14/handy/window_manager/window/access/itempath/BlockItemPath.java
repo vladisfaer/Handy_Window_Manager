@@ -1,9 +1,6 @@
 package com.ssc14.handy.window_manager.window.access.itempath;
 
 import net.minecraft.core.GlobalPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
@@ -21,35 +18,11 @@ public class BlockItemPath implements ItemPath {
     private Identifier identifier;
     private int slot;
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, BlockItemPath> STREAM_CODEC =
-            StreamCodec.composite(
-                    GlobalPos.STREAM_CODEC, BlockItemPath::globalPos,
-                    Identifier.STREAM_CODEC, BlockItemPath::identifier,
-                    ByteBufCodecs.VAR_INT, BlockItemPath::slot,
-                    BlockItemPath::new
-            );
-
-    @Override public StreamCodec<RegistryFriendlyByteBuf, BlockItemPath> codec() { return STREAM_CODEC; }
-
-    private Integer slot() {
-        return slot;
-    }
-
-    private Identifier identifier() {
-        return identifier;
-    }
-
-    private GlobalPos globalPos() {
-        return globalPos;
-    }
-
     public BlockItemPath(GlobalPos globalPos, Identifier identifier, int slot) {
         this.globalPos = globalPos;
         this.identifier = identifier;
         this.slot = slot;
     }
-
-    @Override public byte type() { return 1; }
 
     @Override
     public ItemStack getItemStack() {

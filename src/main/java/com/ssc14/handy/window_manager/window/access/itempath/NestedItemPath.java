@@ -1,8 +1,5 @@
 package com.ssc14.handy.window_manager.window.access.itempath;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.ItemCapability;
@@ -17,37 +14,11 @@ public class NestedItemPath implements ItemPath {
     private Identifier identifier;
     private int slot;
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, NestedItemPath> STREAM_CODEC =
-            StreamCodec.recursive(selfCodec ->
-                    StreamCodec.composite(
-                            ItemPath.STREAM_CODEC, NestedItemPath::itemPath,
-                            Identifier.STREAM_CODEC, NestedItemPath::identifier,
-                            ByteBufCodecs.VAR_INT, NestedItemPath::slot,
-                            NestedItemPath::new
-                    )
-            );
-
-    @Override public StreamCodec<RegistryFriendlyByteBuf, NestedItemPath> codec() { return STREAM_CODEC; }
-
-    private Integer slot() {
-        return slot;
-    }
-
-    private Identifier identifier() {
-        return identifier;
-    }
-
-    private ItemPath itemPath() {
-        return itemPath;
-    }
-
     public NestedItemPath(ItemPath itemPath, Identifier identifier, int slot) {
         this.itemPath = itemPath;
         this.identifier = identifier;
         this.slot = slot;
     }
-
-    @Override public byte type() { return 3; }
 
     @Override
     public ItemStack getItemStack() {
