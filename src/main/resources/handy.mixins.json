@@ -8,6 +8,7 @@
     "itemregistry.GiveCommandMixin",
     "itemregistry.InventoryMixin",
     "itemregistry.ItemEntityMixin",
+    "itemregistry.ServerGamePacketListenerImplMixin",
     "itemregistry.SlotMixin",
     "itemregistry.StackCopySlotMixin",
     "network.PacketModularUISyncAccessor",
