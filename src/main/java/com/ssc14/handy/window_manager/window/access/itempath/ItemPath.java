@@ -1,6 +1,7 @@
 package com.ssc14.handy.window_manager.window.access.itempath;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -8,7 +9,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public interface ItemPath{
     StreamCodec<RegistryFriendlyByteBuf, ? extends ItemPath> codec();
-    StreamCodec<RegistryFriendlyByteBuf, ItemPath> STREAM_CODEC = StreamCodec.of(
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemPath> STREAM_CODEC = StreamCodec.of(
             (buf, path) -> {
                 buf.writeByte(path.type());
                 switch (path.type()) {

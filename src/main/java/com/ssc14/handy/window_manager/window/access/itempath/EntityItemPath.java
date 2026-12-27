@@ -8,7 +8,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -16,7 +15,6 @@ import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -82,16 +80,10 @@ public final class EntityItemPath implements ItemPath {
             return null;
         }
         Entity entity = Objects.requireNonNull(server.getLevel(level)).getEntity(uuid);
+        EntityCapability<?,?> capability = capabilityIndex.get(identifier);
         if (entity == null) {
             throw new RuntimeException("Entity not found");
         }
-        if(identifier == CapabilityIndex.VANILLA_CONTAINER){
-            if(entity instanceof Container container){
-                return VanillaContainerWrapper.of(container);
-            }
-            return null;
-        }
-        EntityCapability<?,?> capability = capabilityIndex.get(identifier);
         if (capability == null) {
             throw new RuntimeException("Capability not found");
         }

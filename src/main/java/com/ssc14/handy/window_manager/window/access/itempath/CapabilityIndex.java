@@ -9,9 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class CapabilityIndex<C extends BaseCapability<?,?>> {
-    public static final Identifier VANILLA_CONTAINER =
-            Identifier.fromNamespaceAndPath("handy", "container");
-
     private final Map<Identifier, C> INDEX = new HashMap<>();
 
     public CapabilityIndex(Collection<? extends C> capabilities) {
