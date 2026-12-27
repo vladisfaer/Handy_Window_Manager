@@ -8,7 +8,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
 
 import com.lowdragmc.lowdraglib2.utils.XmlUtils;
 
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;

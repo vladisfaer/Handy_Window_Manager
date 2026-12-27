@@ -1,7 +1,7 @@
 package com.ssc14.handy.window_manager.mixin.itemregistry;
 
 import com.ssc14.handy.window_manager.server.HandyServerThread;
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;

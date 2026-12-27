@@ -1,4 +1,4 @@
-package com.ssc14.handy.window_manager.item;
+package com.ssc14.handy.window_manager.itemregistry;
 
 import com.ssc14.handy.window_manager.registry.HandyComponents;
 import net.minecraft.world.item.ItemStack;

@@ -1,7 +1,7 @@
 package com.ssc14.handy.window_manager.mixin.itemregistry;
 
-import com.ssc14.handy.window_manager.item.ItemEntityAccessFactory;
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ItemEntityAccessFactory;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.access.ItemAccess;

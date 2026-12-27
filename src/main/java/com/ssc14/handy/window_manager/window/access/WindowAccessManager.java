@@ -4,14 +4,13 @@ import com.ssc14.handy.window_manager.Handy;
 import com.ssc14.handy.window_manager.api.BlockEntityUIProvider;
 import com.ssc14.handy.window_manager.api.EntityUIProvider;
 import com.ssc14.handy.window_manager.api.ItemUIProvider;
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import com.ssc14.handy.window_manager.server.ui.ServerUIManager;
 import com.ssc14.handy.window_manager.window.access.itempath.EntityIndex;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,7 +19,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 

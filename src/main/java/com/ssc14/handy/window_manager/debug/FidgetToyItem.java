@@ -2,16 +2,12 @@ package com.ssc14.handy.window_manager.debug;
 
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.ssc14.handy.window_manager.api.ItemUIProvider;
-import com.ssc14.handy.window_manager.client.gui.GuiMode;
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
 import com.ssc14.handy.window_manager.registry.HandyComponents;
 import com.ssc14.handy.window_manager.window.WindowProperties;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.NonNull;
 

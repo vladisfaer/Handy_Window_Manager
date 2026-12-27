@@ -1,4 +1,4 @@
-package com.ssc14.handy.window_manager.item;
+package com.ssc14.handy.window_manager.itemregistry;
 
 import java.util.Collections;
 import java.util.HashMap;

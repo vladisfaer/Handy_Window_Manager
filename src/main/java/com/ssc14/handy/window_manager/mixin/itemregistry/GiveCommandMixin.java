@@ -1,6 +1,6 @@
 package com.ssc14.handy.window_manager.mixin.itemregistry;
 
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.server.commands.GiveCommand;

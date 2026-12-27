@@ -2,8 +2,7 @@ package com.ssc14.handy.window_manager.api;
 
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.ssc14.handy.window_manager.client.gui.GuiMode;
-import com.ssc14.handy.window_manager.item.ItemEntityRegistry;
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ItemEntityRegistry;
 import com.ssc14.handy.window_manager.registry.HandyComponents;
 import com.ssc14.handy.window_manager.window.Window;
 import com.ssc14.handy.window_manager.window.WindowManager;
@@ -14,11 +13,9 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.util.thread.EffectiveSide;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 
 /**

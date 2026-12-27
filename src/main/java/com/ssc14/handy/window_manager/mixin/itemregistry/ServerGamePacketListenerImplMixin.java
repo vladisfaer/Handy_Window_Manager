@@ -1,7 +1,6 @@
 package com.ssc14.handy.window_manager.mixin.itemregistry;
 
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
-import net.minecraft.client.Minecraft;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;

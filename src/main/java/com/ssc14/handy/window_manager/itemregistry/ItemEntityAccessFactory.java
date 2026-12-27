@@ -1,4 +1,4 @@
-package com.ssc14.handy.window_manager.item;
+package com.ssc14.handy.window_manager.itemregistry;
 
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
