@@ -1,5 +1,6 @@
 package com.ssc14.handy.window_manager.itemregistry;
 
+import com.ssc14.handy.window_manager.api.ItemUIProvider;
 import com.ssc14.handy.window_manager.registry.HandyComponents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -75,6 +76,7 @@ public final class ServerItemRegistry {
      */
     @Nullable
     public ItemAccess get(UUID id) {
+        cleanup(id);
         return items.get(id);
     }
 
@@ -113,6 +115,26 @@ public final class ServerItemRegistry {
         if (exchanged != amount) {
             throw new IllegalStateException("Failed to update clicks");
         }
+    }
+
+    /**
+     * Делает полную очистку реестра от неактуальных записей
+     */
+    public void fullcleanup() {
+        for (UUID id : items.keySet()) {
+            cleanup(id);
+        }
+    }
+
+    /**
+     * Проверяет одну запись реестра на актуальность и очищает, если она неактуальна
+     * @param id UUID записи
+     */
+    public void cleanup(UUID id) {
+        ItemAccess access = items.get(id);
+        if (access == null) items.remove(id);
+        else if (!(access.getResource().getItem() instanceof ItemUIProvider)) items.remove(id);
+        else if (!id.equals(access.getResource().get(HandyComponents.INSTANCE_ID))) items.remove(id);
     }
 
     //==========================
