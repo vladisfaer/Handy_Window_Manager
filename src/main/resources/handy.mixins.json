@@ -5,6 +5,12 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemStackMixin",
+    "itemregistry.AbstractContainerMenuMixin",
+    "itemregistry.GiveCommandMixin",
+    "itemregistry.InventoryMixin",
+    "itemregistry.ItemEntityMixin",
+    "itemregistry.SlotMixin",
+    "itemregistry.StackCopySlotMixin",
     "network.PacketModularUISyncAccessor",
     "network.PacketModularUISyncMixin",
     "network.PacketUIRPCEventMixin"
