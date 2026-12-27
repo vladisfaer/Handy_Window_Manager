@@ -6,7 +6,6 @@ import com.ssc14.handy.window_manager.api.EntityUIProvider;
 import com.ssc14.handy.window_manager.api.ItemUIProvider;
 import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import com.ssc14.handy.window_manager.server.ui.ServerUIManager;
-import com.ssc14.handy.window_manager.window.access.itempath.EntityIndex;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;

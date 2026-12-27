@@ -14,7 +14,7 @@ import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import com.ssc14.handy.window_manager.network.CloseWindowPayload;
 import com.ssc14.handy.window_manager.window.Window;
 import com.ssc14.handy.window_manager.window.access.Source;
-import com.ssc14.handy.window_manager.window.access.itempath.EntityIndex;
+import com.ssc14.handy.window_manager.window.access.EntityIndex;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;

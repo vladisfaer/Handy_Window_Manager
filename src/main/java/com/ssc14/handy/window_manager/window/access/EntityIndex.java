@@ -1,4 +1,4 @@
-package com.ssc14.handy.window_manager.window.access.itempath;
+package com.ssc14.handy.window_manager.window.access;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
