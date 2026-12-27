@@ -7,7 +7,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.ItemCapability;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 //Aka ItemInItemPath or something similar
@@ -51,29 +50,26 @@ public class NestedItemPath implements ItemPath {
     @Override public PathType type() { return PathType.NESTED; }
 
     @Override
-    public ItemAccess getItemAccess() {
+    public ItemStack getItemStack() {
         ResourceHandler<ItemResource> inventory = getInventory();
         if (inventory == null) {
             throw new RuntimeException("Inventory is null");
         }
-        ItemAccess itemAccess = ItemAccess.forHandlerIndexStrict(inventory, slot);
-        return itemAccess;
+        ItemResource resource = inventory.getResource(slot);
+        return resource.toStack();
     }
 
     @Override
     public ResourceHandler<ItemResource> getInventory() {
-        ItemAccess itemAccess = itemPath.getItemAccess();
+        ItemStack itemStack = itemPath.getItemStack();
         ItemCapability<?,?> capability = capabilityIndex.get(identifier);
-        if (itemAccess == null) {
-            throw new RuntimeException("ItemAccess not found");
+        if (itemStack == null) {
+            throw new RuntimeException("Entity not found");
         }
         if (capability == null) {
             throw new RuntimeException("Capability not found");
         }
-        if (capability.contextClass() != ItemAccess.class) {
-            throw new RuntimeException("Invalid Capability");
-        }
-        return itemAccess.getCapability((ItemCapability<ResourceHandler<ItemResource>, ItemAccess>) capability);
+        return itemStack.getCapability((ItemCapability<ResourceHandler<ItemResource>, Void>) capability);
     }
 
     public static void initIndex(){

@@ -4,7 +4,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public interface ItemPath{
@@ -33,7 +32,7 @@ public interface ItemPath{
     );
 
     PathType type();
-    ItemAccess getItemAccess();
+    ItemStack getItemStack();
     ResourceHandler<ItemResource> getInventory();
 
     enum PathType{

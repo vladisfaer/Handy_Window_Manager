@@ -12,7 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import java.util.Objects;
@@ -47,7 +46,7 @@ public class ItemEntityItemPath implements ItemPath {
     @Override public PathType type() { return PathType.ITEM_ENTITY; }
 
     @Override
-    public ItemAccess getItemAccess() {
+    public ItemStack getItemStack() {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) {
             return null;
@@ -57,7 +56,7 @@ public class ItemEntityItemPath implements ItemPath {
             throw new RuntimeException("Entity not found");
         }
         if(entity instanceof ItemEntity itemEntity) {
-            return ItemAccess.forStack(itemEntity.getItem());
+            return itemEntity.getItem();
         }
         return null;
     }

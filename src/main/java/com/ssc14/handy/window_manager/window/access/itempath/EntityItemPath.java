@@ -16,7 +16,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
@@ -69,13 +68,13 @@ public final class EntityItemPath implements ItemPath {
     @Override public PathType type() { return PathType.ENTITY; }
 
     @Override
-    public ItemAccess getItemAccess() {
+    public ItemStack getItemStack() {
         ResourceHandler<ItemResource> inventory = getInventory();
         if (inventory == null) {
             throw new RuntimeException("Inventory is null");
         }
-        ItemAccess itemAccess = ItemAccess.forHandlerIndexStrict(inventory, slot);
-        return itemAccess;
+        ItemResource resource = inventory.getResource(slot);
+        return resource.toStack();
     }
 
     @Override
@@ -100,9 +99,6 @@ public final class EntityItemPath implements ItemPath {
         EntityCapability<?,?> capability = capabilityIndex.get(identifier);
         if (capability == null) {
             throw new RuntimeException("Capability not found");
-        }
-        if (capability.contextClass() != Void.class) {
-            throw new RuntimeException("Invalid Capability");
         }
         return entity.getCapability((EntityCapability<ResourceHandler<ItemResource>, Void>) capability);
     }
