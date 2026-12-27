@@ -49,19 +49,38 @@ public final class ServerItemRegistry {
         //items.remove(id);
     }
 
+    /**
+     * Проверяет, зарегистрирован ли предмет с данным {@link UUID}
+     * @param id искомый UUID
+     * @return {@code true} если в реестре есть предмет с данным UUID, иначе {@code false}
+     */
     public boolean contains(UUID id) {
         return items.containsKey(id);
     }
 
+    /**
+     * Проверяет, зарегистрирован ли {@link ItemAccess} с данным {@link UUID}
+     * @param id UUID искомого ItemAccess
+     * @param access искомый ItemAccess
+     * @return {@code true} если в реестре есть искомый ItemAccess, иначе {@code false}
+     */
     public boolean contains(UUID id, ItemAccess access) {
         return items.get(id) == access;
     }
 
+    /**
+     * Получение предмета из реестра
+     * @param id {@link UUID} искомого предмета
+     * @return {@link ItemAccess} искомого предмета
+     */
     @Nullable
     public ItemAccess get(UUID id) {
         return items.get(id);
     }
 
+    /**
+     * Возвращает количество записей в реестре (включая неактуальные)
+     */
     public int size() {
         return items.size();
     }
@@ -72,6 +91,13 @@ public final class ServerItemRegistry {
         return resource.get(HandyComponents.INSTANCE_ID);
     }
 
+    /**
+     * Выполняет функцию, применяя предмет из реестра
+     * <p>
+     * В данном случае функция может изменять {@link ItemResource}
+     * @param uuid UUID предмета
+     * @param action функция
+     */
     public void execute(UUID uuid, java.util.function.Function<ItemResource, ItemResource> action) {
         ItemAccess access = items.get(uuid);
         if (access == null) return;
