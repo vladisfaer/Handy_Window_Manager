@@ -105,19 +105,16 @@ public final class Source {
         if (this == obj) return true;
         if (!(obj instanceof Source other)) return false;
         if(other.type!=this.type) return false;
-
-        if (uuid != null && other.uuid != null) {
-            return uuid.equals(other.uuid);
-        }
-        if (globalPos != null && other.globalPos != null) {
-            return globalPos.equals(other.globalPos);
-        }
-        return false;
+        return switch (type) {
+            case ENTITY, ITEM_STACK -> other.uuid.equals(this.uuid);
+            case BLOCK_ENTITY -> other.globalPos.equals(this.globalPos);
+            case null, default ->  false;
+        };
     }
 
     @Override
     public int hashCode() {
-        return uuid != null ? uuid.hashCode() : globalPos.hashCode();
+        return type != SourceType.BLOCK_ENTITY ? uuid.hashCode() : globalPos.hashCode();
     }
 
     @Override

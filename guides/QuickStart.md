@@ -9,7 +9,7 @@
 [[dependencies.${mod_id}]]
 modId="handy_wm"
 type="required"
-versionRange="[1.2.1,)"
+versionRange="[2.0.0,3.0.0)"
 ordering="AFTER"
 side="BOTH"
 ```
@@ -22,7 +22,7 @@ repositories {
     }
 }
 dependencies {
-    implementation "com.ssc14.handy:window-manager:1.2.1"
+    implementation "com.ssc14.handy:window-manager:2.0.0"
 }
 ```
 

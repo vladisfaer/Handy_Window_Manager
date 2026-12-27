@@ -8,13 +8,12 @@ import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
 
 import com.lowdragmc.lowdraglib2.utils.XmlUtils;
 
-import com.ssc14.handy.window_manager.item.ServerItemRegistry;
+import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 
-import java.util.List;
 import java.util.UUID;
 
 public final class FidgetToyUI {
@@ -65,12 +64,8 @@ public final class FidgetToyUI {
     private static int getClicks(
             UUID id
     ) {
-        List<ItemStack> stacks = ServerItemRegistry.INSTANCE.get(id);
-
-        if (stacks.isEmpty()) {
-            return 0;
-        }
-
-        return FidgetToyItem.getClicks(stacks.getFirst());
+        ItemAccess item = ServerItemRegistry.INSTANCE.get(id);
+        if (item == null) return 0;
+        return FidgetToyItem.getClicks(item.getResource());
     }
 }
