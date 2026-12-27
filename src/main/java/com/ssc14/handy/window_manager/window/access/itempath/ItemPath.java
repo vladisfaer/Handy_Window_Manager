@@ -10,42 +10,28 @@ public interface ItemPath{
     StreamCodec<RegistryFriendlyByteBuf, ? extends ItemPath> codec();
     StreamCodec<RegistryFriendlyByteBuf, ItemPath> STREAM_CODEC = StreamCodec.of(
             (buf, path) -> {
-                buf.writeByte(path.type().ordinal());
+                buf.writeByte(path.type());
                 switch (path.type()) {
-                    case ENTITY -> EntityItemPath.STREAM_CODEC.encode(buf, (EntityItemPath) path);
-                    case BLOCK -> BlockItemPath.STREAM_CODEC.encode(buf, (BlockItemPath) path);
-                    case ITEM_ENTITY -> ItemEntityItemPath.STREAM_CODEC.encode(buf, (ItemEntityItemPath) path);
-                    case NESTED -> NestedItemPath.STREAM_CODEC.encode(buf, (NestedItemPath) path);
+                    case 0 -> EntityItemPath.STREAM_CODEC.encode(buf, (EntityItemPath) path);
+                    case 1 -> BlockItemPath.STREAM_CODEC.encode(buf, (BlockItemPath) path);
+                    case 2 -> ItemEntityItemPath.STREAM_CODEC.encode(buf, (ItemEntityItemPath) path);
+                    case 3 -> NestedItemPath.STREAM_CODEC.encode(buf, (NestedItemPath) path);
                     default -> throw new IllegalArgumentException("Unknown ItemPath type: " + path.type());
                 }
             },
             buf -> {
-                PathType type = PathType.from(buf.readByte());
+                byte type = buf.readByte();
                 return switch (type) {
-                    case ENTITY -> EntityItemPath.STREAM_CODEC.decode(buf);
-                    case BLOCK -> BlockItemPath.STREAM_CODEC.decode(buf);
-                    case ITEM_ENTITY -> ItemEntityItemPath.STREAM_CODEC.decode(buf);
-                    case NESTED -> NestedItemPath.STREAM_CODEC.decode(buf);
-                    case null, default  -> throw new IllegalArgumentException("Unknown ItemPath type: " + type);
+                    case 0 -> EntityItemPath.STREAM_CODEC.decode(buf);
+                    case 1 -> BlockItemPath.STREAM_CODEC.decode(buf);
+                    case 2 -> ItemEntityItemPath.STREAM_CODEC.decode(buf);
+                    case 3 -> NestedItemPath.STREAM_CODEC.decode(buf);
+                    default -> throw new IllegalArgumentException("Unknown ItemPath type: " + type);
                 };
             }
     );
 
-    PathType type();
+    byte type();
     ItemStack getItemStack();
     ResourceHandler<ItemResource> getInventory();
-
-    enum PathType{
-        ENTITY, BLOCK, ITEM_ENTITY, NESTED;
-
-        public static PathType from(byte type) {
-            return switch (type) {
-                case 0 -> ENTITY;
-                case 1 -> BLOCK;
-                case 2 -> ITEM_ENTITY;
-                case 3 -> NESTED;
-                default -> null;
-            };
-        }
-    }
 }

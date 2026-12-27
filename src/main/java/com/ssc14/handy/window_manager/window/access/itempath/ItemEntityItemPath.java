@@ -43,7 +43,7 @@ public class ItemEntityItemPath implements ItemPath {
         this.uuid = uuid;
     }
 
-    @Override public PathType type() { return PathType.ITEM_ENTITY; }
+    @Override public byte type() { return 2; }
 
     @Override
     public ItemStack getItemStack() {

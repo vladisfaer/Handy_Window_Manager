@@ -63,7 +63,7 @@ public final class EntityItemPath implements ItemPath {
         this.identifier = identifier;
     }
 
-    @Override public PathType type() { return PathType.ENTITY; }
+    @Override public byte type() { return 0; }
 
     @Override
     public ItemStack getItemStack() {

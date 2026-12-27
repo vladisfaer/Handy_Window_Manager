@@ -47,7 +47,7 @@ public class NestedItemPath implements ItemPath {
         this.slot = slot;
     }
 
-    @Override public PathType type() { return PathType.NESTED; }
+    @Override public byte type() { return 3; }
 
     @Override
     public ItemStack getItemStack() {
