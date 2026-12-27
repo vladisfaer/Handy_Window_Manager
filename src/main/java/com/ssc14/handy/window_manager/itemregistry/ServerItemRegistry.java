@@ -33,23 +33,6 @@ public final class ServerItemRegistry {
         items.put(id, access);
     }
 
-    @ApiStatus.Internal
-    public void unregister(ItemAccess access) {
-        //items.entrySet().removeIf(entry -> entry.getValue() == access);
-    }
-
-    @ApiStatus.Internal
-    public void unregister(UUID id, ItemAccess access) {
-        //if (items.get(id) == access) items.remove(id);
-    }
-
-    @ApiStatus.Internal
-    public void unregister(ItemStack stack) {
-        UUID id = stack.get(HandyComponents.INSTANCE_ID);
-        if (id == null) return;
-        //items.remove(id);
-    }
-
     /**
      * Проверяет, зарегистрирован ли предмет с данным {@link UUID}
      * @param id искомый UUID
