@@ -6,11 +6,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Реестр всех ItemAccess, имеющих окна
@@ -22,6 +22,8 @@ public final class ServerItemRegistry {
 
     private final Map<UUID, ItemAccess> items = new HashMap<>();
 
+    private final ArrayList<UUID> uuids = new ArrayList<>();
+
     private ServerItemRegistry() {
     }
 
@@ -29,6 +31,7 @@ public final class ServerItemRegistry {
     public void register(ItemAccess access) {
         UUID id = getId(access);
         if (id == null) return;
+        uuids.add(id);
         items.entrySet().removeIf(entry -> entry.getValue() == access);
         items.put(id, access);
     }
@@ -113,11 +116,24 @@ public final class ServerItemRegistry {
      * Проверяет одну запись реестра на актуальность и очищает, если она неактуальна
      * @param id UUID записи
      */
-    public void cleanup(UUID id) {
+    public void cleanup(@NotNull UUID id) {
         ItemAccess access = items.get(id);
-        if (access == null) items.remove(id);
-        else if (!(access.getResource().getItem() instanceof ItemUIProvider)) items.remove(id);
-        else if (!id.equals(access.getResource().get(HandyComponents.INSTANCE_ID))) items.remove(id);
+        if (access == null) remove(id);
+        else if (!(access.getResource().getItem() instanceof ItemUIProvider)) remove(id);
+        else if (!id.equals(access.getResource().get(HandyComponents.INSTANCE_ID))) remove(id);
+    }
+
+    public void randomcleanup(){
+        UUID id = uuids.get(ThreadLocalRandom.current().nextInt(uuids.size()));
+        if (id == null) return;
+        cleanup(id);
+    }
+
+    private void remove(UUID id){
+        int index = uuids.indexOf(id);
+        Collections.swap(uuids, index, uuids.size() - 1);
+        uuids.removeLast();
+        items.remove(id);
     }
 
     //==========================
