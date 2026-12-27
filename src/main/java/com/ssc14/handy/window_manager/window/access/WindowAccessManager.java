@@ -18,6 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 
 import java.util.List;
 import java.util.Objects;
@@ -67,13 +68,10 @@ public final class WindowAccessManager {
     private static boolean hasItemStackAccess(ServerPlayer player, UUID instanceId) {
         if (instanceId == null) return false;
 
-        List<ItemStack> stacks = ServerItemRegistry.INSTANCE.get(instanceId);
-        for (ItemStack stack : stacks) {
-            if (stack.getItem() instanceof ItemUIProvider provider) {
-                return provider.hasAccess(player, instanceId);
-            }
-        }
-        return false;
+        ItemAccess itemAccess = ServerItemRegistry.INSTANCE.get(instanceId);
+        if (itemAccess == null) return false;
+        if (!(itemAccess.getResource().getItem() instanceof  ItemUIProvider provider)) return false;
+        return provider.hasAccess(player, instanceId);
     }
 
     private static boolean hasEntityAccess(ServerPlayer player, UUID id){

@@ -2,196 +2,90 @@ package com.ssc14.handy.window_manager.item;
 
 import com.ssc14.handy.window_manager.registry.HandyComponents;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
-import java.lang.ref.ReferenceQueue;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 /**
- * Реестр всех {@link ItemStack} имеющих окна
- *
- * <p>Отслеживает создание, копирование и удаление всех ItemStack с помощью миксина.
- * Хранит несколько {@link ItemStack} на каждый {@link UUID}, так как в работе с {@link ItemStack}
- * создаются технические копии, неотличимые от оригинала
+ * Реестр всех ItemAccess, имеющих окна
  *
  * @author vladisfaer
  */
 public final class ServerItemRegistry {
-    /**
-     * Экземпляр реестра
-     */
     public static final ServerItemRegistry INSTANCE = new ServerItemRegistry();
 
-    private final Map<UUID, Set<StackReference>> items = new HashMap<>();
-    private final ReferenceQueue<ItemStack> queue = new ReferenceQueue<>();
+    private final Map<UUID, ItemAccess> items = new HashMap<>();
 
     private ServerItemRegistry() {
     }
 
     @ApiStatus.Internal
-    public void register(ItemStack stack) {
-        cleanup();
+    public void register(ItemAccess access) {
+        UUID id = getId(access);
+        if (id == null) return;
+        items.entrySet().removeIf(entry -> entry.getValue() == access);
+        items.put(id, access);
+    }
 
-        UUID id = getId(stack);
-        if (id == null || stack.isEmpty()) {
-            return;
-        }
+    @ApiStatus.Internal
+    public void unregister(ItemAccess access) {
+        //items.entrySet().removeIf(entry -> entry.getValue() == access);
+    }
 
-        if (contains(id, stack)) {
-            return;
-        }
-
-        items
-                .computeIfAbsent(id, _ -> new HashSet<>())
-                .add(new StackReference(id, stack, queue));
+    @ApiStatus.Internal
+    public void unregister(UUID id, ItemAccess access) {
+        //if (items.get(id) == access) items.remove(id);
     }
 
     @ApiStatus.Internal
     public void unregister(ItemStack stack) {
-        cleanup();
-
-        UUID id = getId(stack);
-        if (id == null) {
-            return;
-        }
-
-        Set<StackReference> references = items.get(id);
-        if (references == null) {
-            return;
-        }
-
-        references.removeIf(reference -> reference.get() == stack);
-
-        if (references.isEmpty()) {
-            items.remove(id);
-        }
+        UUID id = stack.get(HandyComponents.INSTANCE_ID);
+        if (id == null) return;
+        //items.remove(id);
     }
 
     public boolean contains(UUID id) {
-        cleanup();
-
-        Set<StackReference> references = items.get(id);
-        return references != null && !references.isEmpty();
+        return items.containsKey(id);
     }
 
-    public boolean contains(UUID id, ItemStack stack) {
-        cleanup();
-
-        Set<StackReference> references = items.get(id);
-        if (references == null) {
-            return false;
-        }
-
-        for (StackReference reference : references) {
-            if (reference.get() == stack) {
-                return true;
-            }
-        }
-
-        return false;
+    public boolean contains(UUID id, ItemAccess access) {
+        return items.get(id) == access;
     }
 
-    /**
-     * Получить предмет из реестра по его идентификатору
-     * @param id идентификатор предмета
-     * @return все {@link ItemStack} с соответствующим идентификатором
-     */
-    public List<ItemStack> get(UUID id) {
-        cleanup();
-
-        Set<StackReference> references = items.get(id);
-        if (references == null) {
-            return List.of();
-        }
-
-        List<ItemStack> result = new ArrayList<>();
-
-        for (StackReference reference : references) {
-            ItemStack stack = reference.get();
-
-            if (stack != null) {
-                result.add(stack);
-            }
-        }
-
-        return List.copyOf(result);
+    @Nullable
+    public ItemAccess get(UUID id) {
+        return items.get(id);
     }
 
     public int size() {
-        cleanup();
         return items.size();
     }
 
-    private UUID getId(ItemStack stack) {
-        return stack.get(HandyComponents.INSTANCE_ID);
+    private UUID getId(ItemAccess access) {
+        if (access.getAmount() <= 0) return null;
+        ItemResource resource = access.getResource();
+        return resource.get(HandyComponents.INSTANCE_ID);
     }
 
-    private void cleanup() {
-        StackReference reference;
-
-        while ((reference = (StackReference) queue.poll()) != null) {
-            Set<StackReference> references = items.get(reference.id);
-
-            if (references == null) {
-                continue;
-            }
-
-            references.remove(reference);
-
-            if (references.isEmpty()) {
-                items.remove(reference.id);
-            }
-        }
-    }
-
-    /**
-     * Слабая ссылка на {@link ItemStack} хранящая также его {@link UUID}
-     *
-     * @author vladisfaer
-     */
-    private static final class StackReference extends WeakReference<ItemStack> {
-
-        private final UUID id;
-
-        private StackReference(
-                UUID id,
-                ItemStack stack,
-                ReferenceQueue<ItemStack> queue
-        ) {
-            super(stack, queue);
-            this.id = id;
-        }
-    }
-
-    /**
-     * Выполняет код для всех {@link ItemStack} имеющих данный идентификатор
-     * @param uuid искомый идентификатор
-     * @param action код, исполняемый для найденных {@link ItemStack}
-     */
-    public void execute(UUID uuid, java.util.function.Consumer<ItemStack> action) {
-        cleanup();
-
-        Set<StackReference> references = items.get(uuid);
-        if (references == null || references.isEmpty()) {
-            return;
-        }
-
-        // Снимок ссылок до выполнения лямбды.
-        List<StackReference> snapshot = new ArrayList<>(references);
-
-        for (StackReference reference : snapshot) {
-            ItemStack stack = reference.get();
-
-            if (stack != null) {
-                action.accept(stack);
-            }
+    public void execute(UUID uuid, java.util.function.Function<ItemResource, ItemResource> action) {
+        ItemAccess access = items.get(uuid);
+        if (access == null) return;
+        ItemResource resource = access.getResource();
+        int amount = access.getAmount();
+        if (resource.isEmpty() || amount == 0) return;
+        int exchanged = access.exchange(
+                action.apply(resource),
+                amount,
+                null
+        );
+        ServerItemRegistry.INSTANCE.register(access);
+        if (exchanged != amount) {
+            throw new IllegalStateException("Failed to update clicks");
         }
     }
 
@@ -199,85 +93,29 @@ public final class ServerItemRegistry {
     //         DEBUG ZONE
     //==========================
 
-    public int getNonEmptySetCount() {
-        cleanup();
+    public int getEntryCount() {
         return items.size();
     }
 
-    public Map<UUID, Integer> getLiveReferenceCounts() {
-        cleanup();
-
-        Map<UUID, Integer> result = new HashMap<>();
-
-        for (Map.Entry<UUID, Set<StackReference>> entry : items.entrySet()) {
-            int count = 0;
-
-            for (StackReference reference : entry.getValue()) {
-                if (reference.get() != null) {
-                    count++;
-                }
-            }
-
-            if (count > 0) {
-                result.put(entry.getKey(), count);
-            }
-        }
-
-        return result;
-    }
-
     public String debugDump() {
-        cleanup();
-
         StringBuilder result = new StringBuilder();
-
         result.append("ServerItemRegistry:\n");
-
-        for (Map.Entry<UUID, Set<StackReference>> entry : items.entrySet()) {
-            UUID id = entry.getKey();
-
-            result.append(id).append(":\n");
-
-            for (StackReference reference : entry.getValue()) {
-                ItemStack stack = reference.get();
-
-                if (stack == null) {
-                    continue;
-                }
-
-                result
-                        .append("  ItemStack@")
-                        .append(Integer.toHexString(System.identityHashCode(stack)))
-                        .append(" count=")
-                        .append(stack.getCount())
-                        .append('\n');
-            }
+        for (Map.Entry<UUID, ItemAccess> entry : items.entrySet()) {
+            ItemAccess access = entry.getValue();
+            result
+                    .append(entry.getKey()).append(":\n")
+                    .append("  ItemAccess@")
+                    .append(Integer.toHexString(System.identityHashCode(access)))
+                    .append(" amount=")
+                    .append(access.getAmount())
+                    .append(" resource=")
+                    .append(access.getResource())
+                    .append('\n');
         }
-
         return result.toString();
     }
 
-    public Map<UUID, List<ItemStack>> getDebugEntries() {
-        cleanup();
-
-        Map<UUID, List<ItemStack>> result = new HashMap<>();
-
-        for (var entry : items.entrySet()) {
-            List<ItemStack> stacks = new ArrayList<>();
-
-            for (StackReference reference : entry.getValue()) {
-                ItemStack stack = reference.get();
-
-                if (stack != null) {
-                    stacks.add(stack);
-                }
-            }
-
-            if (!stacks.isEmpty()) {
-                result.put(entry.getKey(), List.copyOf(stacks));
-            }
-        }
-
-        return Map.copyOf(result);
+    public Map<UUID, ItemAccess> getDebugEntries() {
+        return Map.copyOf(items);
     }
 }

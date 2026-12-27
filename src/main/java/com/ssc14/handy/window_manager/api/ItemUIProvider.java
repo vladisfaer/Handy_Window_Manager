@@ -18,6 +18,7 @@ import net.neoforged.fml.util.thread.EffectiveSide;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -25,7 +26,7 @@ import java.util.UUID;
  *
  * @author vladisfaer
  */
-public abstract class ItemUIProvider extends Item implements ItemStackLifecycle {
+public abstract class ItemUIProvider extends Item {
     private final Map<UUID, Window> openWindows = new HashMap<>();
 
     public ItemUIProvider(Properties properties) {
@@ -93,6 +94,12 @@ public abstract class ItemUIProvider extends Item implements ItemStackLifecycle 
             }
         }
 
+        if (!player.inventoryMenu.getCarried().isEmpty()) {
+            if (instanceId.equals(player.inventoryMenu.getCarried().get(HandyComponents.INSTANCE_ID))) {
+                return true;
+            }
+        }
+
         // 2. Creative mode grants access regardless of physical location.
         if (player.getAbilities().instabuild) {
             return true;
@@ -118,26 +125,6 @@ public abstract class ItemUIProvider extends Item implements ItemStackLifecycle 
     private boolean canInteractWithEntity(Player player, ItemEntity itemEntity){
         double reach = player.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
         return player.distanceToSqr(itemEntity) <= reach * reach && player.hasLineOfSight(itemEntity);
-    }
-
-    @Override
-    public void handy$onItemStackDestroyed(ItemStack stack) {
-        if (EffectiveSide.get().isServer()) {
-            ServerItemRegistry.INSTANCE.unregister(stack);
-        }
-    }
-
-    @Override
-    public void handy$onItemStackCreated(ItemStack stack) {
-        UUID id = stack.get(HandyComponents.INSTANCE_ID);
-
-        if (id == null) {
-            stack.set(HandyComponents.INSTANCE_ID, UUID.randomUUID());
-        }
-
-        if (EffectiveSide.get().isServer()) {
-            ServerItemRegistry.INSTANCE.register(stack);
-        }
     }
 
     /**

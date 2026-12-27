@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.*;
@@ -162,11 +163,11 @@ public final class ServerUIManager implements IWindowHandler {
             case ITEM_STACK -> {
                 UUID id = source.getUuid();
 
-                List<ItemStack> stacks = ServerItemRegistry.INSTANCE.get(id);
-                if (stacks.isEmpty()) yield null;
+                ItemAccess item = ServerItemRegistry.INSTANCE.get(id);
+                if (item == null) yield null;
+                if (item.getAmount() == 0) yield null;
 
-                ItemStack stack = stacks.getFirst();
-                if (!(stack.getItem() instanceof ItemUIProvider provider)) yield null;
+                if (!(item.getResource().getItem() instanceof ItemUIProvider provider)) yield null;
 
                 yield provider.getUI(id, player);
             }
