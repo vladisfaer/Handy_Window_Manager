@@ -124,8 +124,8 @@ public final class ServerItemRegistry {
     }
 
     public void randomcleanup(){
+        if (uuids.isEmpty()) return;
         UUID id = uuids.get(ThreadLocalRandom.current().nextInt(uuids.size()));
-        if (id == null) return;
         cleanup(id);
     }
 
