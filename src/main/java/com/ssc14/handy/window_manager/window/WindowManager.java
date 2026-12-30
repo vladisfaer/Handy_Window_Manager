@@ -7,6 +7,7 @@ import com.lowdragmc.lowdraglib2.utils.ByteBufUtil;
 import com.ssc14.handy.window_manager.api.IWindowHandler;
 import com.ssc14.handy.window_manager.client.gui.ClientGuiModeEvents;
 import com.ssc14.handy.window_manager.client.gui.GuiMode;
+import com.ssc14.handy.window_manager.event.RootMuiCreatedEvent;
 import com.ssc14.handy.window_manager.network.OpenWindowPayload;
 import com.ssc14.handy.window_manager.registry.HandyComponents;
 import com.ssc14.handy.window_manager.window.access.Source;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.ApiStatus;
 import org.lwjgl.glfw.GLFW;
 
@@ -415,6 +417,7 @@ public final class WindowManager implements IWindowHandler {
             discard();
             owner = player;
             mainUI = RootMUI.createUI(player);
+            NeoForge.EVENT_BUS.post(new RootMuiCreatedEvent(player, mainUI));
             openPersistentWindows(player);
         }
 

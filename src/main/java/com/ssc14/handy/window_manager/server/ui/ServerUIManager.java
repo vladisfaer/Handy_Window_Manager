@@ -10,6 +10,7 @@ import com.ssc14.handy.window_manager.api.EntityUIProvider;
 import com.ssc14.handy.window_manager.api.IWindowHandler;
 import com.ssc14.handy.window_manager.api.ItemUIProvider;
 import com.ssc14.handy.window_manager.event.RegisterPersistentWindowsEvent;
+import com.ssc14.handy.window_manager.event.RootMuiCreatedEvent;
 import com.ssc14.handy.window_manager.itemregistry.ServerItemRegistry;
 import com.ssc14.handy.window_manager.network.CloseWindowPayload;
 import com.ssc14.handy.window_manager.window.Window;
@@ -57,6 +58,7 @@ public final class ServerUIManager implements IWindowHandler {
         ModularUI mui = ModularUI.of(UI.of(new UIElement()), player);
         // Attach the root to the MUI without creating a menu.
         mui.setMenu(null);
+        NeoForge.EVENT_BUS.post(new RootMuiCreatedEvent(player, mui));
         PLAYER_UIS.put(player.getUUID(), mui);
         openPersistentWindows(player);
     }
